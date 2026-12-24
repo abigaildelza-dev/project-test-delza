@@ -115,7 +115,7 @@ function App() {
         </div>
       </header>
 
-      <main>
+      <main className="ideas-main">
         <section
           className="ideas-banner"
           ref={bannerRef}

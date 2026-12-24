@@ -81,6 +81,10 @@
   outline-offset: 5px;
 }
 
+.ideas-main {
+  min-height: calc(100vh + 160px);
+}
+
 @media (max-width: 700px) {
   .header-inner {
     width: calc(100% - 32px);
