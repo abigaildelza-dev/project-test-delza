@@ -4,6 +4,7 @@ export async function getIdeas({
   page = 1,
   pageSize = 10,
   sort = '-published_at',
+  signal,
 } = {}) {
   const params = new URLSearchParams()
   params.set('page[number]', String(page))
@@ -13,6 +14,7 @@ export async function getIdeas({
   params.set('sort', sort)
 
   const response = await fetch(`${ideasApiPath}?${params.toString()}`, {
+    signal,
     headers: {
       Accept: 'application/json',
     },

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import bannerImage from './assets/banner.png'
 import suitmediaLogo from './assets/suitmedia_logo.png'
+import IdeasList from './IdeasList.jsx'
 import './App.css'
 
 const menuLinks = [
@@ -133,6 +134,7 @@ function App() {
             <p>{bannerContent.subtitle}</p>
           </div>
         </section>
+        <IdeasList />
       </main>
     </>
   )

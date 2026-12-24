@@ -29,3 +29,13 @@ const result = await getIdeas({
 
 Nilai `sort` bisa `published_at` atau `-published_at`. Fungsi akan melempar error
 jika request gagal.
+
+## Daftar post
+
+List mengambil data dan pagination langsung dari API. Filter urutan hanya
+menyediakan `Newest` dan `Oldest`, sedangkan jumlah item per halaman tersedia
+dalam pilihan 10, 20, dan 50. Halaman, jumlah item, dan urutan disimpan di query
+URL, jadi pilihan terakhir tetap aktif setelah halaman di-refresh.
+
+Thumbnail memakai rasio yang sama dan dimuat dengan lazy loading. Jika URL
+gambar dari API gagal dimuat, kartu tetap menampilkan area thumbnail pengganti.
