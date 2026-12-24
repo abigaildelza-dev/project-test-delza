@@ -20,9 +20,9 @@ const bannerContent = {
 }
 
 function App() {
-  const [headerHidden, setHeaderHidden] = useState(false)
+  const [headerHidden, setHeaderHidden] = useState(window.scrollY > 20)
   const [headerTransparent, setHeaderTransparent] = useState(false)
-  const lastScroll = useRef(0)
+  const lastScroll = useRef(window.scrollY)
   const bannerRef = useRef(null)
   const bannerImageRef = useRef(null)
   const bannerTextRef = useRef(null)
@@ -32,14 +32,11 @@ function App() {
     function checkScroll() {
       const scrollTop = window.scrollY
 
-      if (scrollTop < 20) {
+      if (scrollTop <= 0) {
         setHeaderHidden(false)
-        setHeaderTransparent(false)
-      } else if (scrollTop > lastScroll.current && scrollTop > 80) {
+        setHeaderTransparent(lastScroll.current > 0)
+      } else if (scrollTop > lastScroll.current && scrollTop > 20) {
         setHeaderHidden(true)
-      } else if (scrollTop < lastScroll.current) {
-        setHeaderHidden(false)
-        setHeaderTransparent(true)
       }
 
       lastScroll.current = scrollTop
